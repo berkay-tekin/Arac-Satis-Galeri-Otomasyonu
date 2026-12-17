@@ -1,0 +1,11 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Maven / derleme ciktilari
+target/
+out/
+
+# Isletim sistemi
+.DS_Store
+Thumbs.db

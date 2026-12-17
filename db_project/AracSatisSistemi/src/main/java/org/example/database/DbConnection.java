@@ -6,10 +6,15 @@ import java.sql.SQLException;
 
 public class DbConnection {
 
-    // Veritabanı adı pgAdmin'de oluşturduğumuz ile aynı olmalı: AracSatisDb
-    private static final String URL = "jdbc:postgresql://localhost:5432/AracSatisDb";
-    private static final String USER = "postgres";   // Burayı kontrol et
-    private static final String PASSWORD = "sifre";    // Buraya kendi şifreni yaz!
+    // Bağlantı bilgileri ortam değişkenlerinden okunur; tanımlı değilse yerel varsayılanlar kullanılır.
+    private static final String URL = env("DB_URL", "jdbc:postgresql://localhost:5432/AracSatisDb");
+    private static final String USER = env("DB_USER", "postgres");
+    private static final String PASSWORD = env("DB_PASSWORD", "");
+
+    private static String env(String key, String fallback) {
+        String value = System.getenv(key);
+        return (value == null || value.isBlank()) ? fallback : value;
+    }
 
     public static Connection getConnection() {
         Connection conn = null;
@@ -21,10 +26,5 @@ public class DbConnection {
             e.printStackTrace();
         }
         return conn;
-    }
-
-    // Test etmek için main metodu (Daha sonra sileceğiz)
-    public static void main(String[] args) {
-        getConnection();
     }
 }
